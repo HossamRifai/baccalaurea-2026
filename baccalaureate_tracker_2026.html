@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تتبع دراسة البكالوريا 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --secondary: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .student-name {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .exam-countdown {
+            background: var(--danger);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .phase-badge {
+            background: var(--warning);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            background: var(--white);
+            padding: 10px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab {
+            padding: 10px 15px;
+            border: none;
+            background: var(--light);
+            color: var(--dark);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* TODAY VIEW - MAIN PAGE */
+        .today-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: var(--radius);
+        }
+
+        .today-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .today-date {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .day-progress {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+        }
+
+        .progress-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 25px;
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Task Cards */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .task-card {
+            background: var(--white);
+            border: 2px solid var(--light);
+            border-radius: var(--radius);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .task-card:hover {
+            border-color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .task-card.completed {
+            background: #d5f5e3;
+            border-color: var(--secondary);
+            opacity: 0.8;
+        }
+
+        .task-checkbox {
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .task-card.completed .task-checkbox {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-subject {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .task-name {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+
+        .task-duration {
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+
+        .task-card.completed .task-subject,
+        .task-card.completed .task-name {
+            text-decoration: line-through;
+            color: var(--secondary);
+        }
+
+        /* Day Navigation */
+        .day-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2ecc71;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Subjects Progress */
+        .subjects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subject-row {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            gap: 15px;
+        }
+
+        .subject-icon {
+            font-size: 1.5rem;
+        }
+
+        .subject-info {
+            flex: 1;
+        }
+
+        .subject-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subject-progress-bar {
+            height: 10px;
+            background: var(--light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .subject-progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s;
+        }
+
+        .subject-stats {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .strength-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .strength-excellent { background: #d5f5e3; color: #27ae60; }
+        .strength-good { background: #d6eaf8; color: #2980b9; }
+        .strength-acceptable { background: #fef9e7; color: #f39c12; }
+        .strength-weak { background: #fadbd8; color: #e74c3c; }
+
+        /* Calendar */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .calendar-header {
+            text-align: center;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--primary);
+        }
+
+        .calendar-day.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .calendar-day.completed {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .calendar-day.exam-day {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .calendar-day-number {
+            font-weight: bold;
+        }
+
+        .calendar-day-tasks {
+            font-size: 0.6rem;
+            margin-top: 2px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Mock Exams */
+        .mock-exam-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .mock-exams-list {
+            margin-top: 20px;
+        }
+
+        .mock-exam-item {
+            background: var(--white);
+            border: 2px solid var(--light);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .mock-exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .mock-exam-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Settings */
+        .settings-section {
+            margin-bottom: 30px;
+        }
+
+        .settings-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .subject-setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .subject-setting-name {
+            font-weight: 600;
+        }
+
+        .strength-selector {
+            display: flex;
+            gap: 5px;
+        }
+
+        .strength-option {
+            padding: 6px 12px;
+            border: 2px solid var(--light);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .strength-option:hover {
+            border-color: var(--primary);
+        }
+
+        .strength-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .hours-slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .hours-display {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .data-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-size: 1.2rem;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .header, .nav-tabs, .print-btn, .data-actions,
+            .day-nav, .btn, .task-checkbox {
+                display: none !important;
+            }
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            z-index: 2000;
+            display: none;
+            font-weight: bold;
+        }
+
+        .notification.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100%); }
+            to { transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Exam Info Banner */
+        .exam-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .exam-banner h3 {
+            margin-bottom: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.1rem;
+            }
+
+            .nav-tab {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                min-width: 80px;
+            }
+
+            .task-card {
+                padding: 12px;
+            }
+
+            .task-subject {
+                font-size: 0.9rem;
+            }
+
+            .task-name {
+                font-size: 0.8rem;
+            }
+
+            .calendar-day {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1a5276">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="بكالوريا 2026">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="بكالوريا 2026">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Inline SVG Icon for PWA (no external files needed) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='20' fill='%231a5276'/%3E%3Ctext x='96' y='110' font-size='80' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle' alignment-baseline='middle'%3E📚%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='20' fill='%231a5276'/%3E%3Ctext x='96' y='110' font-size='80' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle' alignment-baseline='middle'%3E📚%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 تتبع دراسة البكالوريا اللبنانية 2026</h1>
+            <div class="header-info">
+                <span class="student-name" id="studentNameDisplay">نور</span>
+                <span class="phase-badge" id="phaseBadge">المرحلة 1</span>
+                <span class="exam-countdown" id="countdown">-- يوم</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('today', this)">📋 اليوم</button>
+            <button class="nav-tab" onclick="showSection('subjects', this)">📊 المواد</button>
+            <button class="nav-tab" onclick="showSection('calendar', this)">🗓️ التقويم</button>
+            <button class="nav-tab" onclick="showSection('mock-exams', this)">📝 التجريبية</button>
+            <button class="nav-tab" onclick="showSection('settings', this)">⚙️ الإعدادات</button>
+        </div>
+
+        <!-- TODAY SECTION - MAIN PAGE -->
+        <div class="content-section active" id="today-section">
+            <div class="today-header">
+                <h2 id="todayTitle">اليوم 1</h2>
+                <div class="today-date" id="todayDate">--</div>
+            </div>
+
+            <div class="day-progress">
+                <div class="progress-text">
+                    <span id="completedCount">0</span> / <span id="totalCount">0</span> درس مكتمل
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="dayProgressBar" style="width: 0%; background: var(--secondary);">
+                        0%
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-list" id="taskList">
+                <!-- Tasks will be rendered here -->
+            </div>
+
+            <div class="day-nav">
+                <button class="btn btn-secondary" id="prevDayBtn" onclick="changeDay(-1)">⬅️ اليوم السابق</button>
+                <button class="btn btn-success" id="nextDayBtn" onclick="changeDay(1)">اليوم التالي ➡️</button>
+            </div>
+        </div>
+
+        <!-- SUBJECTS SECTION -->
+        <div class="content-section" id="subjects-section">
+            <h2 style="margin-bottom: 15px; color: var(--primary);">📊 تقدم المواد</h2>
+            <div class="subjects-list" id="subjectsList"></div>
+        </div>
+
+        <!-- CALENDAR SECTION -->
+        <div class="content-section" id="calendar-section">
+            <div class="exam-banner">
+                <h3>📅 مواعيد الامتحانات الرسمية</h3>
+                <p>29 حزيران - 6 تموز 2026</p>
+            </div>
+
+            <div class="calendar-nav">
+                <button class="btn btn-secondary" onclick="changeMonth(-1)">الشهر السابق</button>
+                <span style="font-weight: bold;" id="currentMonth">حزيران 2026</span>
+                <button class="btn btn-secondary" onclick="changeMonth(1)">الشهر التالي</button>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 20px; height: 20px; background: var(--primary); border-radius: 4px; display: inline-block;"></span> اليوم</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 20px; height: 20px; background: var(--secondary); border-radius: 4px; display: inline-block;"></span> مكتمل</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 20px; height: 20px; background: var(--danger); border-radius: 4px; display: inline-block;"></span> امتحان</span>
+            </div>
+        </div>
+
+        <!-- MOCK EXAMS SECTION -->
+        <div class="content-section" id="mock-exams-section">
+            <h2 style="margin-bottom: 15px; color: var(--primary);">📝 الامتحانات التجريبية</h2>
+
+            <div class="mock-exam-form">
+                <h3 style="margin-bottom: 15px;">➕ إضافة امتحان جديد</h3>
+                <div class="form-group">
+                    <label>المادة</label>
+                    <select id="mockExamSubject"></select>
+                </div>
+                <div class="form-group">
+                    <label>الدرجة (من 100)</label>
+                    <input type="number" id="mockExamScore" min="0" max="100" placeholder="مثال: 75">
+                </div>
+                <div class="form-group">
+                    <label>الأخطاء</label>
+                    <textarea id="mockExamErrors" rows="2" placeholder="ما الأخطاء التي ارتكبتها؟"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>المواضيع الضعيفة</label>
+                    <textarea id="mockExamWeakTopics" rows="2" placeholder="ما المواضيع التي تحتاج مراجعة؟"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="addMockExam()">💾 حفظ الامتحان</button>
+            </div>
+
+            <div class="mock-exams-list" id="mockExamsList"></div>
+        </div>
+
+        <!-- SETTINGS SECTION -->
+        <div class="content-section" id="settings-section">
+            <div class="settings-section">
+                <h3>👤 معلومات الطالب</h3>
+                <div class="form-group">
+                    <label>اسم الطالب</label>
+                    <input type="text" id="studentNameInput" value="نور" placeholder="أدخل اسم الطالب">
+                </div>
+                <button class="btn btn-primary" onclick="saveStudentName()">💾 حفظ</button>
+            </div>
+
+            <div class="settings-section">
+                <h3>📊 مستويات المواد</h3>
+                <p style="margin-bottom: 15px; color: #666; font-size: 0.9rem;">حدد مستوى كل مادة (يؤثر على توزيع الوقت)</p>
+                <div id="subjectStrengthSettings"></div>
+            </div>
+
+            <div class="settings-section">
+                <h3>⏰ عدد الساعات اليومية</h3>
+                <div class="form-group">
+                    <label>اختر عدد الساعات (3-6 ساعات)</label>
+                    <input type="range" class="hours-slider" id="dailyHours" min="3" max="6" value="4" oninput="updateHoursDisplay(this.value)">
+                    <div class="hours-display" id="hoursDisplay">4 ساعات</div>
+                </div>
+                <button class="btn btn-primary" onclick="saveDailyHours()">💾 حفظ</button>
+            </div>
+
+            <div class="settings-section">
+                <h3>💾 إدارة البيانات</h3>
+                <div class="data-actions">
+                    <button class="btn btn-primary" onclick="exportData()">📥 تصدير</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📤 استيراد</button>
+                    <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(this)">
+                    <button class="btn btn-danger" onclick="resetData()">🗑️ مسح الكل</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()" title="طباعة">🖨️</button>
+
+    <script>
+        // ==================== DATA ====================
+        const subjects = [
+            { id: 'math', name: 'الرياضيات', nameEn: 'Mathematics', lessons: 15, strength: 'good', icon: '🔢' },
+            { id: 'physics', name: 'الفيزياء', nameEn: 'Physics', lessons: 12, strength: 'acceptable', icon: '⚡' },
+            { id: 'chemistry', name: 'الكيمياء', nameEn: 'Chemistry', lessons: 10, strength: 'good', icon: '⚗️' },
+            { id: 'biology', name: 'الأحياء', nameEn: 'Biology', lessons: 12, strength: 'excellent', icon: '🧬' },
+            { id: 'arabic', name: 'اللغة العربية', nameEn: 'Arabic Language', lessons: 14, strength: 'good', icon: '📖' },
+            { id: 'english', name: 'اللغة الإنجليزية', nameEn: 'English Language', lessons: 12, strength: 'acceptable', icon: '🔤' },
+            { id: 'french', name: 'اللغة الفرنسية', nameEn: 'French Language', lessons: 10, strength: 'weak', icon: '🇫🇷' },
+            { id: 'history', name: 'التاريخ', nameEn: 'History', lessons: 10, strength: 'good', icon: '🏛️' },
+            { id: 'geography', name: 'الجغرافيا', nameEn: 'Geography', lessons: 8, strength: 'excellent', icon: '🌍' },
+            { id: 'philosophy', name: 'الفلسفة', nameEn: 'Philosophy', lessons: 8, strength: 'acceptable', icon: '🤔' },
+            { id: 'sociology', name: 'علم الاجتماع', nameEn: 'Sociology', lessons: 6, strength: 'good', icon: '👥' },
+            { id: 'civics', name: 'التربية الوطنية', nameEn: 'Civic Education', lessons: 6, strength: 'excellent', icon: '🇱🇧' }
+        ];
+
+        const examSchedule = [
+            { date: '2026-06-29', subject: 'الرياضيات' },
+            { date: '2026-06-30', subject: 'الفيزياء' },
+            { date: '2026-07-01', subject: 'الكيمياء' },
+            { date: '2026-07-02', subject: 'الأحياء' },
+            { date: '2026-07-03', subject: 'اللغة العربية' },
+            { date: '2026-07-04', subject: 'اللغة الإنجليزية' },
+            { date: '2026-07-05', subject: 'اللغة الفرنسية' },
+            { date: '2026-07-06', subject: 'التاريخ' }
+        ];
+
+        // Generate lessons for each subject
+        const lessonsData = {};
+        subjects.forEach(subj => {
+            lessonsData[subj.id] = [];
+            for (let i = 1; i <= subj.lessons; i++) {
+                lessonsData[subj.id].push({
+                    id: `${subj.id}_lesson_${i}`,
+                    name: `درس ${i}`,
+                    duration: 45
+                });
+            }
+        });
+
+        // Generate 31 days schedule (May 27 - June 26, 2026)
+        const startDate = new Date('2026-05-27');
+        const days = [];
+        for (let i = 0; i < 31; i++) {
+            const date = new Date(startDate);
+            date.setDate(startDate.getDate() + i);
+            days.push({
+                day: i + 1,
+                date: date,
+                dateStr: date.toISOString().split('T')[0],
+                phase: i < 10 ? 1 : i < 20 ? 2 : 3,
+                tasks: []
+            });
+        }
+
+        // Distribute lessons across days based on strength
+        const strengthMultiplier = {
+            'excellent': 0.7,
+            'good': 1,
+            'acceptable': 1.3,
+            'weak': 1.6
+        };
+
+        // Create all lessons with weights
+        let allLessons = [];
+        subjects.forEach(subj => {
+            lessonsData[subj.id].forEach((lesson, idx) => {
+                allLessons.push({
+                    ...lesson,
+                    subjectId: subj.id,
+                    subjectName: subj.name,
+                    weight: strengthMultiplier[subj.strength] + (idx * 0.1)
+                });
+            });
+        });
+
+        // Sort by weight (weak subjects first)
+        allLessons.sort((a, b) => b.weight - a.weight);
+
+        // Distribute to days
+        allLessons.forEach((lesson, idx) => {
+            const dayIdx = Math.floor((idx / allLessons.length) * 31);
+            if (dayIdx < 31) {
+                days[dayIdx].tasks.push({
+                    ...lesson,
+                    status: 'not-started',
+                    notes: ''
+                });
+            }
+        });
+
+        // ==================== STATE ====================
+        let currentState = {
+            studentName: 'نور',
+            currentDay: 1,
+            dailyHours: 4,
+            subjects: subjects.map(s => ({ ...s })),
+            days: days.map(d => ({ ...d, tasks: d.tasks.map(t => ({ ...t })) })),
+            mockExams: [],
+            currentMonth: 5 // June (0-indexed)
+        };
+
+        // ==================== LOCAL STORAGE ====================
+        function saveToStorage() {
+            localStorage.setItem('baccalaureate_tracker_2026', JSON.stringify(currentState));
+        }
+
+        function loadFromStorage() {
+            const saved = localStorage.getItem('baccalaureate_tracker_2026');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.days) {
+                        parsed.days.forEach(d => {
+                            d.date = new Date(d.date);
+                        });
+                    }
+                    currentState = { ...currentState, ...parsed };
+                    return true;
+                } catch (e) {
+                    console.error('Error loading data:', e);
+                }
+            }
+            return false;
+        }
+
+        // ==================== NOTIFICATION ====================
+        function showNotification(message) {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 2500);
+        }
+
+        // ==================== NAVIGATION ====================
+        function showSection(sectionId, btn) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId + '-section').classList.add('active');
+
+            // Activate tab
+            if (btn) btn.classList.add('active');
+
+            // Refresh content
+            if (sectionId === 'today') renderToday();
+            if (sectionId === 'subjects') renderSubjects();
+            if (sectionId === 'calendar') renderCalendar();
+            if (sectionId === 'mock-exams') renderMockExams();
+            if (sectionId === 'settings') renderSettings();
+        }
+
+        // ==================== TODAY SECTION ====================
+        function renderToday() {
+            const day = currentState.days[currentState.currentDay - 1];
+
+            // Update header info
+            document.getElementById('studentNameDisplay').textContent = currentState.studentName;
+            document.getElementById('phaseBadge').textContent = `المرحلة ${day.phase}`;
+
+            // Countdown
+            const examStart = new Date('2026-06-29');
+            const today = new Date();
+            const diffTime = examStart - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').textContent = diffDays > 0 ? `${diffDays} يوم متبقي` : 'الامتحانات بدأت!';
+
+            // Today header
+            document.getElementById('todayTitle').textContent = `اليوم ${day.day} - ${day.phase === 1 ? 'المراجعة الأولى' : day.phase === 2 ? 'المراجعة الثانية' : 'المراجعة النهائية'}`;
+            document.getElementById('todayDate').textContent = day.date.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Progress
+            const totalTasks = day.tasks.length;
+            const completedTasks = day.tasks.filter(t => t.status === 'completed').length;
+            const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+            document.getElementById('completedCount').textContent = completedTasks;
+            document.getElementById('totalCount').textContent = totalTasks;
+
+            const progressBar = document.getElementById('dayProgressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            progressBar.style.background = percentage >= 70 ? '#27ae60' : percentage >= 40 ? '#f39c12' : '#e74c3c';
+
+            // Render tasks
+            const taskList = document.getElementById('taskList');
+            if (day.tasks.length === 0) {
+                taskList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎉</div>
+                        <h3>لا توجد دروس لهذا اليوم</h3>
+                        <p>يوم راحة! استمتع بوقتك</p>
+                    </div>
+                `;
+            } else {
+                taskList.innerHTML = day.tasks.map((task, idx) => `
+                    <div class="task-card ${task.status === 'completed' ? 'completed' : ''}" onclick="toggleTaskStatus(${currentState.currentDay - 1}, ${idx})">
+                        <div class="task-checkbox">
+                            ${task.status === 'completed' ? '✓' : ''}
+                        </div>
+                        <div class="task-info">
+                            <div class="task-subject">${task.subjectName}</div>
+                            <div class="task-name">${task.name}</div>
+                        </div>
+                        <div class="task-duration">${task.duration} دقيقة</div>
+                    </div>
+                `).join('');
+            }
+
+            // Update buttons
+            document.getElementById('prevDayBtn').disabled = currentState.currentDay <= 1;
+            document.getElementById('nextDayBtn').disabled = currentState.currentDay >= 31;
+
+            // If all completed, show celebration
+            if (totalTasks > 0 && completedTasks === totalTasks) {
+                taskList.innerHTML += `
+                    <div style="text-align: center; padding: 20px; background: #d5f5e3; border-radius: 12px; margin-top: 10px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🎉</div>
+                        <h3 style="color: #27ae60;">أحسنت! أكملت كل دروس اليوم</h3>
+                        <button class="btn btn-success" style="margin-top: 10px;" onclick="changeDay(1)">الانتقال لليوم التالي ➡️</button>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleTaskStatus(dayIdx, taskIdx) {
+            const task = currentState.days[dayIdx].tasks[taskIdx];
+            task.status = task.status === 'completed' ? 'not-started' : 'completed';
+            saveToStorage();
+            renderToday();
+
+            if (task.status === 'completed') {
+                showNotification('✅ درس مكتمل!');
+            }
+        }
+
+        function changeDay(delta) {
+            const newDay = currentState.currentDay + delta;
+            if (newDay >= 1 && newDay <= 31) {
+                currentState.currentDay = newDay;
+                saveToStorage();
+                renderToday();
+            }
+        }
+
+        // ==================== SUBJECTS SECTION ====================
+        function renderSubjects() {
+            const list = document.getElementById('subjectsList');
+            list.innerHTML = currentState.subjects.map(subj => {
+                const subjTasks = [];
+                currentState.days.forEach(day => {
+                    day.tasks.forEach(task => {
+                        if (task.subjectId === subj.id) subjTasks.push(task);
+                    });
+                });
+                const totalSubj = subjTasks.length;
+                const completedSubj = subjTasks.filter(t => t.status === 'completed').length;
+                const percentage = totalSubj > 0 ? Math.round((completedSubj / totalSubj) * 100) : 0;
+
+                const strengthLabels = {
+                    'excellent': 'ممتاز',
+                    'good': 'جيد',
+                    'acceptable': 'مقبول',
+                    'weak': 'ضعيف'
+                };
+
+                const progressColor = percentage >= 70 ? '#27ae60' : percentage >= 40 ? '#f39c12' : '#e74c3c';
+
+                return `
+                    <div class="subject-row">
+                        <div class="subject-icon">${subj.icon}</div>
+                        <div class="subject-info">
+                            <div class="subject-name">${subj.name}</div>
+                            <div class="subject-progress-bar">
+                                <div class="subject-progress-fill" style="width: ${percentage}%; background: ${progressColor}"></div>
+                            </div>
+                            <div class="subject-stats">${completedSubj} من ${totalSubj} درس مكتمل (${percentage}%)</div>
+                        </div>
+                        <div class="strength-badge strength-${subj.strength}">${strengthLabels[subj.strength]}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== CALENDAR SECTION ====================
+        function renderCalendar() {
+            const monthNames = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+            const year = 2026;
+            const month = currentState.currentMonth;
+
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startDayOfWeek = firstDay.getDay();
+            const daysInMonth = lastDay.getDate();
+
+            const grid = document.getElementById('calendarGrid');
+
+            // Headers
+            const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            let html = dayNames.map(d => `<div class="calendar-header">${d}</div>`).join('');
+
+            // Empty cells
+            for (let i = 0; i < startDayOfWeek; i++) {
+                html += '<div></div>';
+            }
+
+            // Days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isExamDay = examSchedule.some(e => e.date === dateStr);
+                const studyDay = currentState.days.find(d => d.dateStr === dateStr);
+                const isToday = currentState.days[currentState.currentDay - 1].dateStr === dateStr;
+
+                let taskCount = 0;
+                let completedCount = 0;
+                if (studyDay) {
+                    taskCount = studyDay.tasks.length;
+                    completedCount = studyDay.tasks.filter(t => t.status === 'completed').length;
+                }
+
+                let className = 'calendar-day';
+                if (isExamDay) className += ' exam-day';
+                else if (isToday) className += ' active';
+                else if (studyDay && completedCount === taskCount && taskCount > 0) className += ' completed';
+
+                html += `
+                    <div class="${className}" onclick="goToDay('${dateStr}')">
+                        <span class="calendar-day-number">${day}</span>
+                        ${taskCount > 0 && !isExamDay ? `<span class="calendar-day-tasks">${completedCount}/${taskCount}</span>` : ''}
+                        ${isExamDay ? '<span class="calendar-day-tasks">امتحان</span>' : ''}
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function changeMonth(delta) {
+            currentState.currentMonth += delta;
+            if (currentState.currentMonth < 0) currentState.currentMonth = 0;
+            if (currentState.currentMonth > 11) currentState.currentMonth = 11;
+            renderCalendar();
+        }
+
+        function goToDay(dateStr) {
+            const dayIndex = currentState.days.findIndex(d => d.dateStr === dateStr);
+            if (dayIndex !== -1) {
+                currentState.currentDay = dayIndex + 1;
+                saveToStorage();
+                // Switch to today tab
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.nav-tab')[0].classList.add('active');
+                showSection('today');
+            }
+        }
+
+        // ==================== MOCK EXAMS ====================
+        function renderMockExams() {
+            const select = document.getElementById('mockExamSubject');
+            select.innerHTML = currentState.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+            const list = document.getElementById('mockExamsList');
+            if (currentState.mockExams.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #666; padding: 30px;">لا توجد امتحانات تجريبية مسجلة</p>';
+                return;
+            }
+
+            list.innerHTML = currentState.mockExams.map((exam, idx) => {
+                const subject = currentState.subjects.find(s => s.id === exam.subjectId);
+                const scoreColor = exam.score >= 80 ? '#27ae60' : exam.score >= 60 ? '#f39c12' : '#e74c3c';
+                return `
+                    <div class="mock-exam-item">
+                        <div class="mock-exam-header">
+                            <div>
+                                <strong>${subject ? subject.name : exam.subjectId}</strong>
+                                <span style="color: #666; margin-right: 10px; font-size: 0.9rem;">${new Date(exam.date).toLocaleDateString('ar-SA')}</span>
+                            </div>
+                            <div class="mock-exam-score" style="color: ${scoreColor}">${exam.score}/100</div>
+                        </div>
+                        ${exam.errors ? `<div style="margin-bottom: 8px;"><strong>❌ الأخطاء:</strong> ${exam.errors}</div>` : ''}
+                        ${exam.weakTopics ? `<div><strong>⚠️ المواضيع الضعيفة:</strong> ${exam.weakTopics}</div>` : ''}
+                        <button class="btn btn-danger" style="margin-top: 10px; padding: 5px 15px; font-size: 0.9rem;" onclick="deleteMockExam(${idx})">🗑️ حذف</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addMockExam() {
+            const subjectId = document.getElementById('mockExamSubject').value;
+            const score = parseInt(document.getElementById('mockExamScore').value);
+            const errors = document.getElementById('mockExamErrors').value;
+            const weakTopics = document.getElementById('mockExamWeakTopics').value;
+
+            if (isNaN(score) || score < 0 || score > 100) {
+                showNotification('❌ أدخل درجة بين 0 و 100');
+                return;
+            }
+
+            currentState.mockExams.push({
+                subjectId,
+                score,
+                errors,
+                weakTopics,
+                date: new Date().toISOString()
+            });
+
+            saveToStorage();
+            document.getElementById('mockExamScore').value = '';
+            document.getElementById('mockExamErrors').value = '';
+            document.getElementById('mockExamWeakTopics').value = '';
+            renderMockExams();
+            showNotification('✅ تم إضافة الامتحان');
+        }
+
+        function deleteMockExam(index) {
+            if (confirm('هل أنت متأكد من الحذف؟')) {
+                currentState.mockExams.splice(index, 1);
+                saveToStorage();
+                renderMockExams();
+                showNotification('🗑️ تم الحذف');
+            }
+        }
+
+        // ==================== SETTINGS ====================
+        function renderSettings() {
+            document.getElementById('studentNameInput').value = currentState.studentName;
+            document.getElementById('dailyHours').value = currentState.dailyHours;
+            document.getElementById('hoursDisplay').textContent = currentState.dailyHours + ' ساعات';
+
+            const container = document.getElementById('subjectStrengthSettings');
+            const strengthLabels = {
+                'excellent': 'ممتاز',
+                'good': 'جيد',
+                'acceptable': 'مقبول',
+                'weak': 'ضعيف'
+            };
+
+            container.innerHTML = currentState.subjects.map((subj, idx) => `
+                <div class="subject-setting">
+                    <span class="subject-setting-name">${subj.icon} ${subj.name}</span>
+                    <div class="strength-selector">
+                        ${Object.keys(strengthLabels).map(strength => `
+                            <div class="strength-option ${subj.strength === strength ? 'selected' : ''}" 
+                                 onclick="setSubjectStrength(${idx}, '${strength}')">
+                                ${strengthLabels[strength]}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setSubjectStrength(index, strength) {
+            currentState.subjects[index].strength = strength;
+            saveToStorage();
+            renderSettings();
+            showNotification('✅ تم تحديث المستوى');
+        }
+
+        function saveStudentName() {
+            const name = document.getElementById('studentNameInput').value.trim();
+            if (name) {
+                currentState.studentName = name;
+                saveToStorage();
+                showNotification('✅ تم حفظ الاسم');
+            }
+        }
+
+        function updateHoursDisplay(value) {
+            document.getElementById('hoursDisplay').textContent = value + ' ساعات';
+        }
+
+        function saveDailyHours() {
+            currentState.dailyHours = parseInt(document.getElementById('dailyHours').value);
+            saveToStorage();
+            showNotification('✅ تم حفظ الساعات');
+        }
+
+        // ==================== DATA MANAGEMENT ====================
+        function exportData() {
+            const dataStr = JSON.stringify(currentState, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `baccalaureate_${currentState.studentName}_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('📥 تم التصدير');
+        }
+
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.days) {
+                        data.days.forEach(d => {
+                            d.date = new Date(d.date);
+                        });
+                    }
+                    currentState = { ...currentState, ...data };
+                    saveToStorage();
+                    showNotification('📤 تم الاستيراد بنجاح');
+                    renderToday();
+                } catch (err) {
+                    showNotification('❌ خطأ في الملف');
+                }
+            };
+            reader.readAsText(file);
+            input.value = '';
+        }
+
+        function resetData() {
+            if (confirm('هل أنت متأكد؟ سيتم حذف كل شي!')) {
+                localStorage.removeItem('baccalaureate_tracker_2026');
+                location.reload();
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            loadFromStorage();
+            renderToday();
+
+            // Auto-save every 30 seconds
+            setInterval(() => {
+                localStorage.setItem('baccalaureate_tracker_2026', JSON.stringify(currentState));
+            }, 30000);
+        }
+
+        // Start
+        init();
+    </script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('SW registered:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('SW registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
